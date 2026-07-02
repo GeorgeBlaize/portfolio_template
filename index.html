@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Rivera | Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #6366f1;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #1e2937 0%, #312e81 100%);
+        }
+
+        .nav-link {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover {
+            color: #6366f1;
+            transform: translateY(-2px);
+        }
+
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: linear-gradient(90deg, #6366f1, #a5b4fc);
+            border-radius: 9999px;
+        }
+
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: #6366f1;
+            bottom: -8px;
+            left: 0;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+    <!-- Navbar -->
+    <nav class="bg-zinc-900/80 backdrop-blur-lg fixed w-full z-50 border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-indigo-600 rounded-2xl flex items-center justify-center text-white font-bold text-xl">AR</div>
+                <span class="text-2xl font-semibold tracking-tight heading-font">Alex Rivera</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#home" class="nav-link text-zinc-300 hover:text-white">Home</a>
+                <a href="#about" class="nav-link text-zinc-300 hover:text-white">About</a>
+                <a href="#skills" class="nav-link text-zinc-300 hover:text-white">Skills</a>
+                <a href="#education" class="nav-link text-zinc-300 hover:text-white">Education</a>
+                <a href="#experience" class="nav-link text-zinc-300 hover:text-white">Experience</a>
+                <a href="#projects" class="nav-link text-zinc-300 hover:text-white">Projects</a>
+                <a href="#contact" class="nav-link text-zinc-300 hover:text-white">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#" onclick="downloadResume()" 
+                   class="px-5 py-2.5 bg-white text-zinc-900 hover:bg-zinc-100 rounded-2xl text-sm font-semibold flex items-center gap-2 transition">
+                    <i class="fas fa-download"></i>
+                    Resume
+                </a>
+                <button onclick="toggleMobileMenu()" 
+                        class="md:hidden w-11 h-11 flex items-center justify-center text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-zinc-900 border-t border-zinc-800 py-4">
+            <div class="flex flex-col px-6 gap-4 text-lg">
+                <a href="#home" onclick="toggleMobileMenu()" class="py-2">Home</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="py-2">About</a>
+                <a href="#skills" onclick="toggleMobileMenu()" class="py-2">Skills</a>
+                <a href="#education" onclick="toggleMobileMenu()" class="py-2">Education</a>
+                <a href="#experience" onclick="toggleMobileMenu()" class="py-2">Experience</a>
+                <a href="#projects" onclick="toggleMobileMenu()" class="py-2">Projects</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-5 py-2 rounded-3xl text-sm">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    Available for opportunities
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold leading-tight heading-font">
+                    Hi, I'm <span class="text-indigo-400">Alex Rivera</span>
+                </h1>
+                
+                <p class="text-3xl text-zinc-400">Full Stack Developer &amp; UI Engineer</p>
+                
+                <p class="text-xl text-zinc-400 max-w-md">
+                    Crafting exceptional digital experiences with modern web technologies.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects" 
+                       class="px-8 py-4 bg-indigo-600 hover:bg-indigo-500 rounded-3xl font-semibold text-lg flex items-center gap-3 transition">
+                        View My Work
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    
+                    <a href="#contact" 
+                       class="px-8 py-4 border border-zinc-400 hover:border-white rounded-3xl font-semibold text-lg transition">
+                        Get In Touch
+                    </a>
+                </div>
+                
+                <!-- Social Links -->
+                <div class="flex gap-6 text-3xl pt-4">
+                    <a href="https://github.com" target="_blank" class="hover:text-indigo-400 transition"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank" class="hover:text-indigo-400 transition"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://twitter.com" target="_blank" class="hover:text-indigo-400 transition"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <!-- Profile Photo -->
+            <div class="flex justify-center md:justify-end">
+                <div class="relative">
+                    <div class="w-80 h-80 md:w-96 md:h-96 rounded-[4rem] overflow-hidden border-8 border-zinc-800 shadow-2xl">
+                        <img src="https://picsum.photos/id/64/800/800" alt="Alex Rivera" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-4 -right-4 bg-zinc-900 border border-zinc-700 rounded-3xl px-6 py-4 shadow-xl">
+                        <div class="flex items-center gap-3">
+                            <div class="text-emerald-400">
+                                <i class="fas fa-check-circle text-3xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Open to Work</div>
+                                <div class="text-sm text-zinc-400">Remote / On-site</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 text-zinc-400">
+            <div class="text-xs tracking-widest">SCROLL TO EXPLORE</div>
+            <i class="fas fa-chevron-down animate-bounce"></i>
+        </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about" class="py-24 bg-zinc-900">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="section-header text-5xl font-semibold heading-font mb-12">About Me</h2>
+            
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-7 space-y-8 text-lg leading-relaxed text-zinc-300">
+                    <p>
+                        My journey into programming started during university when I built my first website for a local business. 
+                        That spark turned into a passion for creating intuitive digital products that solve real problems.
+                    </p>
+                    <p>
+                        I specialize in the MERN stack and love working on full-stack applications that are both beautiful and performant. 
+                        Currently focused on building scalable web applications with modern frameworks like Next.js and Tailwind CSS.
+                    </p>
+                    <p>
+                        When I'm not coding, you'll find me playing basketball, experimenting with photography, or exploring new hiking trails. 
+                        I believe great code comes from a balanced life and continuous curiosity.
+                    </p>
+                    
+                    <div class="pt-6 grid grid-cols-2 gap-8">
+                        <div>
+                            <div class="text-indigo-400 text-sm font-medium">CURRENT FOCUS</div>
+                            <div class="font-semibold mt-2">Building delightful developer tools</div>
+                        </div>
+                        <div>
+                            <div class="text-indigo-400 text-sm font-medium">FAVORITE TECH</div>
+                            <div class="font-semibold mt-2">TypeScript + Tailwind + Supabase</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-5">
+                    <div class="bg-zinc-800 rounded-3xl p-8">
+                        <div class="space-y-6">
+                            <div class="flex gap-6">
+                                <div class="w-12 h-12 bg-amber-400/10 text-amber-400 rounded-2xl flex items-center justify-center text-3xl">🏀</div>
+                                <div>
+                                    <div class="font-medium">Basketball</div>
+                                    <div class="text-sm text-zinc-400">Weekend league player</div>
+                                </div>
+                            </div>
+                            <div class="flex gap-6">
+                                <div class="w-12 h-12 bg-purple-400/10 text-purple-400 rounded-2xl flex items-center justify-center text-3xl">📸</div>
+                                <div>
+                                    <div class="font-medium">Photography</div>
+                                    <div class="text-sm text-zinc-400">Street &amp; portrait</div>
+                                </div>
+                            </div>
+                            <div class="flex gap-6">
+                                <div class="w-12 h-12 bg-sky-400/10 text-sky-400 rounded-2xl flex items-center justify-center text-3xl">🥾</div>
+                                <div>
+                                    <div class="font-medium">Hiking</div>
+                                    <div class="text-sm text-zinc-400">Mountain enthusiast</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="py-24">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="section-header text-5xl font-semibold heading-font mb-12">Skills &amp; Expertise</h2>
+            
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Frontend -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="text-4xl">🎨</div>
+                        <div>
+                            <div class="font-semibold text-xl">Frontend</div>
+                        </div>
+                    </div>
+                    <div class="space-y-7">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>React / Next.js</span>
+                                <span class="text-emerald-400">95%</span>
+                            </div>
+                            <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                                <div class="skill-bar w-[95%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Tailwind CSS</span>
+                                <span class="text-emerald-400">98%</span>
+                            </div>
+                            <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                                <div class="skill-bar w-[98%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>TypeScript</span>
+                                <span class="text-emerald-400">90%</span>
+                            </div>
+                            <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                                <div class="skill-bar w-[90%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Backend -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="text-4xl">⚙️</div>
+                        <div>
+                            <div class="font-semibold text-xl">Backend</div>
+                        </div>
+                    </div>
+                    <div class="space-y-7">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>Node.js / Express</span>
+                                <span class="text-emerald-400">92%</span>
+                            </div>
+                            <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                                <div class="skill-bar w-[92%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>PostgreSQL / MongoDB</span>
+                                <span class="text-emerald-400">88%</span>
+                            </div>
+                            <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                                <div class="skill-bar w-[88%]"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span>REST &amp; GraphQL</span>
+                                <span class="text-emerald-400">85%</span>
+                            </div>
+                            <div class="h-2 bg-zinc-800 rounded-full overflow-hidden">
+                                <div class="skill-bar w-[85%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tools -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-3xl p-8">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="text-4xl">🛠️</div>
+                        <div>
+                            <div class="font-semibold text-xl">Tools &amp; Others</div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div class="bg-zinc-800 rounded-2xl px-4 py-3">Git</div>
+                        <div class="bg-zinc-800 rounded-2xl px-4 py-3">Docker</div>
+                        <div class="bg-zinc-800 rounded-2xl px-4 py-3">AWS</div>
+                        <div class="bg-zinc-800 rounded-2xl px-4 py-3">Figma</div>
+                        <div class="bg-zinc-800 rounded-2xl px-4 py-3">Vercel</div>
+                        <div class="bg-zinc-800 rounded-2xl px-4 py-3">Jest</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="py-24 bg-zinc-900">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="section-header text-5xl font-semibold heading-font mb-12">Education</h2>
+            
+            <div class="space-y-12">
+                <div class="flex gap-8">
+                    <div class="w-28 text-right shrink-0">
+                        <div class="text-emerald-400 font-mono text-sm">2020 — 2024</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-xl">Bachelor of Science in Computer Science</div>
+                        <div class="text-zinc-400">University of Technology • GPA: 3.8/4.0</div>
+                        <p class="mt-3 text-zinc-300">Specialized in Web Development and Software Engineering. Thesis on "Real-time Collaborative Applications using WebSockets".</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="py-24">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="section-header text-5xl font-semibold heading-font mb-12">Experience</h2>
+            
+            <div class="space-y-16">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-52 shrink-0">
+                        <div class="font-mono text-sm text-zinc-400">MAR 2024 — PRESENT</div>
+                        <div class="mt-2 font-medium">Frontend Engineer</div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="font-semibold text-xl">Nova Labs</div>
+                        <ul class="mt-4 space-y-3 text-zinc-300 list-disc pl-5">
+                            <li>Developed and maintained 8+ client-facing web applications</li>
+                            <li>Improved site performance by 65% through code optimization</li>
+                            <li>Implemented comprehensive design system used across teams</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-24 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <h2 class="section-header text-5xl font-semibold heading-font">Featured Projects</h2>
+                <a href="#" class="text-indigo-400 hover:underline flex items-center gap-2">
+                    View all work <span class="text-xl">→</span>
+                </a>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div onclick="showProjectDetail(0)" class="project-card bg-zinc-800 border border-zinc-700 rounded-3xl overflow-hidden cursor-pointer group">
+                    <div class="h-56 bg-zinc-700 relative">
+                        <img src="https://picsum.photos/id/201/800/600" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Project">
+                        <div class="absolute top-4 right-4 bg-black/70 text-xs px-3 py-1 rounded-full">Next.js</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="font-semibold text-2xl mb-2">TaskFlow</div>
+                        <div class="text-zinc-400 text-sm line-clamp-3">Modern project management platform with real-time collaboration, AI task suggestions, and beautiful analytics dashboards.</div>
+                        <button class="mt-8 text-sm font-medium flex items-center gap-2 text-indigo-400 hover:text-indigo-300">
+                            VIEW DETAILS <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div onclick="showProjectDetail(1)" class="project-card bg-zinc-800 border border-zinc-700 rounded-3xl overflow-hidden cursor-pointer group">
+                    <div class="h-56 bg-zinc-700 relative">
+                        <img src="https://picsum.photos/id/237/800/600" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Project">
+                        <div class="absolute top-4 right-4 bg-black/70 text-xs px-3 py-1 rounded-full">MERN</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="font-semibold text-2xl mb-2">FitTrack Pro</div>
+                        <div class="text-zinc-400 text-sm line-clamp-3">Fitness tracking application with social features, advanced workout analytics, and progress visualization.</div>
+                        <button class="mt-8 text-sm font-medium flex items-center gap-2 text-indigo-400 hover:text-indigo-300">
+                            VIEW DETAILS <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div onclick="showProjectDetail(2)" class="project-card bg-zinc-800 border border-zinc-700 rounded-3xl overflow-hidden cursor-pointer group">
+                    <div class="h-56 bg-zinc-700 relative">
+                        <img src="https://picsum.photos/id/251/800/600" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="Project">
+                        <div class="absolute top-4 right-4 bg-black/70 text-xs px-3 py-1 rounded-full">AI</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="font-semibold text-2xl mb-2">ContentAI</div>
+                        <div class="text-zinc-400 text-sm line-clamp-3">AI-powered content creation platform with SEO optimization, plagiarism detection, and multi-platform publishing.</div>
+                        <button class="mt-8 text-sm font-medium flex items-center gap-2 text-indigo-400 hover:text-indigo-300">
+                            VIEW DETAILS <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-24">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-gradient-to-br from-zinc-900 to-zinc-800 border border-zinc-700 rounded-3xl p-12 md:p-16">
+                <h2 class="text-5xl heading-font font-semibold text-center mb-4">Let's Build Something Great</h2>
+                <p class="text-center text-xl text-zinc-400 mb-12">I'm currently open to new opportunities and collaborations.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8 max-w-lg mx-auto">
+                    <div onclick="copyToClipboard('alex.rivera@email.com')" 
+                         class="group bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-indigo-500 transition p-6 rounded-3xl cursor-pointer">
+                        <div class="text-indigo-400 mb-3"><i class="fas fa-envelope text-3xl"></i></div>
+                        <div class="font-medium">Email</div>
+                        <div class="text-zinc-400 group-hover:text-white transition">alex.rivera@email.com</div>
+                    </div>
+                    
+                    <div onclick="copyToClipboard('+8801712345678')" 
+                         class="group bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-indigo-500 transition p-6 rounded-3xl cursor-pointer">
+                        <div class="text-indigo-400 mb-3"><i class="fas fa-phone text-3xl"></i></div>
+                        <div class="font-medium">Phone / WhatsApp</div>
+                        <div class="text-zinc-400 group-hover:text-white transition">+880 1712-345678</div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <a href="#" class="inline-flex items-center gap-3 border border-white/30 hover:border-white px-8 py-4 rounded-3xl text-lg transition">
+                        <i class="fas fa-paper-plane"></i>
+                        Send me a message
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-6 text-center text-zinc-500 text-sm">
+            © 2026 Alex Rivera. Crafted with passion.
+        </div>
+    </footer>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-lg z-[100] flex items-center justify-center p-6">
+        <div class="bg-zinc-900 max-w-3xl w-full rounded-3xl max-h-[90vh] overflow-auto" id="modalContent">
+            <!-- Dynamic content loaded by JS -->
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script already included via CDN
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        function downloadResume() {
+            alert("📄 Resume download would trigger here.\n\n(Replace with actual PDF link in production)");
+            // window.location.href = '/resume.pdf';
+        }
+        
+        // Project data
+        const projects = [
+            {
+                title: "TaskFlow",
+                image: "https://picsum.photos/id/201/1200/800",
+                tech: "Next.js • TypeScript • Supabase • Tailwind",
+                description: "A modern project management platform that brings teams together. Features real-time collaboration, smart task suggestions, and insightful analytics.",
+                liveLink: "https://taskflow-demo.vercel.app",
+                githubLink: "https://github.com/alexrivera/taskflow",
+                challenges: "Implementing real-time sync with minimal latency and building complex permission system for team workspaces.",
+                improvements: "Adding AI-powered meeting summarization and native mobile applications."
+            },
+            {
+                title: "FitTrack Pro",
+                image: "https://picsum.photos/id/237/1200/800",
+                tech: "React Native • Node.js • MongoDB • Express",
+                description: "Comprehensive fitness companion with social challenges, detailed progress tracking, and community features.",
+                liveLink: "https://fittrack-pro.netlify.app",
+                githubLink: "https://github.com/alexrivera/fittrack",
+                challenges: "Designing intuitive workout logging experience and syncing data across web and mobile.",
+                improvements: "Integration with more wearable devices and personalized AI coaching."
+            },
+            {
+                title: "ContentAI",
+                image: "https://picsum.photos/id/251/1200/800",
+                tech: "Next.js • OpenAI • PostgreSQL • Vercel",
+                description: "AI content generation platform that helps marketers create high-quality, SEO-optimized content at scale.",
+                liveLink: "https://content-ai-demo.vercel.app",
+                githubLink: "https://github.com/alexrivera/contentai",
+                challenges: "Handling long-form content generation and implementing robust plagiarism checking.",
+                improvements: "Multilingual support and better integration with popular CMS platforms."
+            }
+        ];
+        
+        function showProjectDetail(index) {
+            const project = projects[index];
+            const modal = document.getElementById('projectModal');
+            const content = document.getElementById('modalContent');
+            
+            content.innerHTML = `
+                <div class="relative">
+                    <button onclick="closeModal()" class="absolute top-6 right-6 text-3xl z-10 text-white hover:text-zinc-300">×</button>
+                    
+                    <img src="${project.image}" class="w-full h-96 object-cover rounded-t-3xl" alt="${project.title}">
+                    
+                    <div class="p-10">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-4xl font-semibold heading-font">${project.title}</h3>
+                            <div class="text-xs uppercase tracking-widest bg-zinc-800 px-4 py-2 rounded-3xl">${project.tech}</div>
+                        </div>
+                        
+                        <p class="mt-6 text-zinc-300 leading-relaxed">${project.description}</p>
+                        
+                        <div class="grid grid-cols-2 gap-8 my-12">
+                            <div>
+                                <a href="${project.liveLink}" target="_blank" 
+                                   class="block text-center py-5 bg-white text-zinc-900 font-semibold rounded-3xl hover:scale-105 transition">🌐 Live Project</a>
+                            </div>
+                            <div>
+                                <a href="${project.githubLink}" target="_blank" 
+                                   class="block text-center py-5 border border-white/30 hover:border-white font-semibold rounded-3xl transition">🐙 GitHub Repo</a>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-10">
+                            <div>
+                                <h4 class="uppercase text-xs tracking-widest mb-3 text-zinc-400">Challenges Faced</h4>
+                                <p class="text-zinc-300">${project.challenges}</p>
+                            </div>
+                            <div>
+                                <h4 class="uppercase text-xs tracking-widest mb-3 text-zinc-400">Future Improvements</h4>
+                                <p class="text-zinc-300">${project.improvements}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'visible';
+        }
+        
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const notif = document.createElement('div');
+                notif.textContent = '✅ Copied!';
+                notif.style.position = 'fixed';
+                notif.style.bottom = '30px';
+                notif.style.left = '50%';
+                notif.style.transform = 'translateX(-50%)';
+                notif.style.background = '#22c55e';
+                notif.style.color = 'white';
+                notif.style.padding = '12px 28px';
+                notif.style.borderRadius = '9999px';
+                notif.style.zIndex = '1000';
+                document.body.appendChild(notif);
+                
+                setTimeout(() => notif.remove(), 2000);
+            });
+        }
+        
+        // Close modal on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                const modal = document.getElementById('projectModal');
+                if (!modal.classList.contains('hidden')) closeModal();
+            }
+        });
+        
+        // Smooth scrolling for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navHeight = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.scrollY - navHeight;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Keyboard shortcut hint
+        console.log('%c👋 Portfolio ready! Press ESC to close modals.', 'color:#6366f1; font-size:13px');
+    </script>
+</body>
+</html>
